@@ -1,0 +1,194 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which of the following is not a Java primitive type?",
+      "options": ["int", "float", "String", "boolean"],
+      "answer": 2,
+      "difficulty": "easy",
+      "points": 10
+    },
+    {
+      "id": 2,
+      "question": "What is the default value of an int variable in Java?",
+      "options": ["0", "null", "undefined", "1"],
+      "answer": 0,
+      "difficulty": "easy",
+      "points": 10
+    },
+    {
+      "id": 3,
+      "question": "Which keyword is used to inherit a class in Java?",
+      "options": ["implements", "extends", "inherits", "super"],
+      "answer": 1,
+      "difficulty": "easy",
+      "points": 10
+    },
+    {
+      "id": 4,
+      "question": "Which method is the entry point of a Java program?",
+      "options": ["start()", "main()", "run()", "init()"],
+      "answer": 1,
+      "difficulty": "easy",
+      "points": 10
+    },
+    {
+      "id": 5,
+      "question": "Which of these is used to handle exceptions?",
+      "options": ["try-catch", "if-else", "for loop", "switch"],
+      "answer": 0,
+      "difficulty": "easy",
+      "points": 10
+    },
+    {
+      "id": 6,
+      "question": "Which collection does not allow duplicates?",
+      "options": ["List", "Set", "Map", "ArrayList"],
+      "answer": 1,
+      "difficulty": "medium",
+      "points": 15
+    },
+    {
+      "id": 7,
+      "question": "Which keyword is used to prevent method overriding?",
+      "options": ["static", "final", "const", "private"],
+      "answer": 1,
+      "difficulty": "medium",
+      "points": 15
+    },
+    {
+      "id": 8,
+      "question": "What is method overloading?",
+      "options": [
+        "Same method name with different parameters",
+        "Same method name with same parameters",
+        "Different method names",
+        "Overriding parent method"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "points": 15
+    },
+    {
+      "id": 9,
+      "question": "Which interface is implemented by ArrayList?",
+      "options": ["Set", "Map", "List", "Queue"],
+      "answer": 2,
+      "difficulty": "medium",
+      "points": 15
+    },
+    {
+      "id": 10,
+      "question": "Which of the following is thread-safe?",
+      "options": ["ArrayList", "HashMap", "Vector", "HashSet"],
+      "answer": 3,
+      "difficulty": "medium",
+      "points": 15
+    },
+    {
+      "id": 11,
+      "question": "What will be the output? \n int x = 10; System.out.println(x++ + ++x);",
+      "options": ["21", "22", "20", "19"],
+      "answer": 1,
+      "difficulty": "hard",
+      "points": 20
+    },
+    {
+      "id": 12,
+      "question": "Which of these is not part of JVM?",
+      "options": [
+        "Class Loader",
+        "JIT Compiler",
+        "Garbage Collector",
+        "Java Compiler"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "points": 20
+    },
+    {
+      "id": 13,
+      "question": "What will happen if hashCode() is not overridden but equals() is?",
+      "options": [
+        "No issue",
+        "Breaks contract in collections like HashMap",
+        "Compile-time error",
+        "Runtime exception"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "points": 20
+    },
+    {
+      "id": 14,
+      "question": "Which keyword is used for memory visibility in multithreading?",
+      "options": ["synchronized", "volatile", "static", "final"],
+      "answer": 1,
+      "difficulty": "hard",
+      "points": 20
+    },
+    {
+      "id": 15,
+      "question": "Which design pattern ensures a class has only one instance?",
+      "options": ["Factory", "Builder", "Singleton", "Observer"],
+      "answer": 2,
+      "difficulty": "hard",
+      "points": 20
+    },
+    {
+      "id": 16,
+      "question": "What is the time complexity of HashMap get() in worst case?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "answer": 2,
+      "difficulty": "hard",
+      "points": 20
+    },
+    {
+      "id": 17,
+      "question": "Which exception is thrown when dividing by zero in Java?",
+      "options": [
+        "IOException",
+        "ArithmeticException",
+        "NullPointerException",
+        "NumberFormatException"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "points": 10
+    },
+    {
+      "id": 18,
+      "question": "Which keyword is used to refer parent class constructor?",
+      "options": ["this()", "super()", "parent()", "base()"],
+      "answer": 1,
+      "difficulty": "medium",
+      "points": 15
+    },
+    {
+      "id": 19,
+      "question": "Which of the following supports lambda expressions?",
+      "options": [
+        "Abstract class",
+        "Interface with multiple methods",
+        "Functional Interface",
+        "Enum"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "points": 15
+    },
+    {
+      "id": 20,
+      "question": "What happens when two threads access synchronized method?",
+      "options": [
+        "Both run simultaneously",
+        "One waits while other executes",
+        "Program crashes",
+        "Deadlock always occurs"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "points": 20
+    }
+  ]
+}

@@ -1,13 +1,382 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  --bg-color: #343a40;
+  --light-bg-color: #5a646f;
+  --btn-bg: #686869;
+  --bg-red: rgb(169, 28, 28);
+  --easy-transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-color);
+}
+
+.app {
+  height: 100vh;
+  width: 100vw;
+  color: #eee;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* -------------------------------------- GENERICS */
+.btn {
+  background-color: var(--btn-bg);
+  color: white;
+  font-size: 22px;
+  padding: 12px 22px;
+  border: 2px var(--btn-bg) solid;
+  outline: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--easy-transition);
+}
+
+.btn:hover {
+  background-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* -------------------------------------- HIGHSCORE */
+.highscore {
+  font-size: 20px;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+/* -------------------------------------- HEADER */
+.header {
+  width: fit-content;
+  text-align: center;
+  font-size: 62px;
+  font-weight: 200;
+  border-bottom: 3px double white;
+  border-top: 3px double white;
+  margin: 0 auto;
+  margin-bottom: 70px;
+  margin-top: 20px;
+}
+
+/* -------------------------------------- START SCREEN */
+.start-screen {
+  margin-top: 10vh;
+  height: fit-content;
+  width: fit-content;
+  text-align: center;
+}
+
+.start-screen h2 {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.start-screen p {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 60px;
+}
+
+/* -------------------------------------- LOADER */
+.loader {
+  margin: 0 auto;
+  text-align: center;
+  margin-top: 130px;
+  font-size: 42px;
+  font-weight: 600;
+}
+
+/* -------------------------------------- ERROR */
+.error {
+  margin-top: 130px;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+/* -------------------------------------- PROGRESS */
+.progress {
+  width: 40vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  margin: 0 auto;
+  margin-top: 60px;
+  margin-bottom: 40px;
+}
+
+.progress progress {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 25px;
+  margin-bottom: 16px;
+}
+
+.progress p {
+  font-size: 18px;
+}
+
+.progress-question {
+  text-align: start;
+}
+
+.progress-points {
+  text-align: end;
+}
+
+/* -------------------------------------- QUESTION */
+.question {
+  width: 50vw;
+  padding: 20px 40px;
+  height: fit-content;
+  margin: 0 auto;
+  margin-top: 70px;
+  background-color: var(--light-bg-color);
+  border-radius: 20px;
+  position: relative;
+}
+
+.question p {
+  text-align: left;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* -------------------------------------- DIFFICULTY */
+.difficulty {
+  text-transform: uppercase;
+  position: absolute;
+  top: -40px;
+  right: 20px;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: bolder;
+}
+
+.easy {
+  background-color: green;
+}
+.medium {
+  background-color: rgb(210, 155, 16);
+}
+.hard {
+  background-color: var(--bg-red);
+}
+
+/* -------------------------------------- OPTIONS */
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.option {
+  padding: 10px 8px;
+  font-size: 18px;
+  width: 100%;
+  background-color: var(--bg-color);
+  border: var(--bg-color) 2px solid;
+  color: white;
+  font-weight: 600;
+  border-radius: 20px;
+  transition: var(--easy-transition);
+  cursor: pointer;
+}
+
+.options button:not(:disabled):hover {
+  background-color: transparent;
+  transform: translateX(15px);
+}
+
+.correct {
+  background-color: green;
+  border-color: green;
+}
+.wrong {
+  background-color: var(--bg-red);
+  border-color: var(--bg-red);
+}
+.answered {
+  transform: translateX(15px);
+  border: 2px white solid;
+}
+
+/* -------------------------------------- BUTTONS */
+.btn-container {
+  display: grid;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.btn-prev {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+}
+
+.btn-next {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
+.btn-submit {
+  background-color: #1098ad;
+  border-color: transparent;
+  transition: var(--easy-transition);
+}
+.btn-submit:hover {
+  border-color: white;
+}
+
+/* -------------------------------------- QUESTION PANEL */
+.panel {
+  position: absolute;
+  left: 20px;
+  top: 70px;
+  padding: 30px 20px;
+  background-color: var(--btn-bg);
+  width: 250px;
+  border-radius: 20px;
+}
+
+.panel span {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--bg-color);
+  padding-bottom: 20px;
+}
+
+.question-tiles {
+  margin-top: 30px;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  grid-template-columns: repeat(4, 40px);
+  gap: 15px;
+}
+
+.question-tile {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 40px;
+  font-size: 20px;
+  border-radius: 50%;
+  margin: auto;
+  border: #aaa 2px solid;
+  cursor: pointer;
+}
+.question-tile:hover {
+  background-color: transparent;
+  transition: var(--easy-transition);
+  color: white;
+}
+
+.correct-tile {
+  background-color: green;
+}
+.wrong-tile {
+  background-color: var(--bg-red);
+}
+.not-answered-tile {
+  background-color: #7c10ab92;
+  transition: var(--easy-transition);
+}
+.current-tile {
+  background-color: lightyellow;
+  color: var(--bg-color);
+  box-shadow: 0px 0px 10px 2px white;
+}
+
+/* -------------------------------------- RESULT SCREEN */
+.result {
+  margin-top: 40px;
+}
+
+.result h1 {
+  text-align: center;
+  border-bottom: 2px double white;
+  padding: 5px;
+  margin-bottom: 30px;
+}
+
+.result p {
+  font-size: 20px;
+  line-height: 1.8;
+  border: 1px solid white;
+  padding: 3px;
+  padding-left: 15px;
+}
+
+.result strong {
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px black;
+}
+
+.result-easy {
+  text-shadow: 0 0 4px green;
+}
+
+.result-medium {
+  text-shadow: 0 0 4px rgb(210, 155, 16);
+}
+
+.result-hard {
+  text-shadow: 0 0 4px var(--bg-red);
+}
+
+.result-points {
+  text-shadow: 0 0 4px #1098ad;
+}
+
+.result-attempted {
+  text-shadow: 0 0 2px white;
+}
+
+.result-time {
+  text-shadow: 0 0 4px orangered;
+}
+
+.result div {
+  margin-top: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+}
+
+/* -------------------------------------- RESULT SCREEN */
+
+.timer {
+  font-size: 24px;
+  position: absolute;
+  top: 160px;
+  right: 40px;
+  background-color: var(--btn-bg);
+  padding: 10px 18px;
+  border-radius: 25px;
 }
